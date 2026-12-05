@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+CONFIG_FILE="$HOME/.config/cham-daynight-enabled"
+
+# Toggle commands (cham-daynight on | off | status)
+if [ "$1" = "on" ]; then
+  mkdir -p "$HOME/.config"
+  echo "1" > "$CONFIG_FILE"
+  echo "Cham Auto Day/Night Wallpaper: ENABLED"
+elif [ "$1" = "off" ]; then
+  mkdir -p "$HOME/.config"
+  echo "0" > "$CONFIG_FILE"
+  echo "Cham Auto Day/Night Wallpaper: DISABLED"
+  exit 0
+elif [ "$1" = "status" ]; then
+  if [ -f "$CONFIG_FILE" ] && [ "$(cat "$CONFIG_FILE")" = "0" ]; then
+    echo "DISABLED"
+  else
+    echo "ENABLED"
+  fi
+  exit 0
+fi
+
+# Default is enabled unless explicitly turned off
+if [ -f "$CONFIG_FILE" ] && [ "$(cat "$CONFIG_FILE")" = "0" ]; then
+  exit 0
+fi
+
+apply_theme_by_time() {
+  HOUR=$(date +%H)
+  # 06:00 AM to 05:59 PM (17:59) -> Light Mode
+  if [ "$HOUR" -ge 6 ] && [ "$HOUR" -lt 18 ]; then
+    gsettings set org.gnome.desktop.interface color-scheme 'default'
+    gsettings set org.gnome.desktop.background picture-uri 'file:///usr/share/backgrounds/cham-linux/Light-BG.jpg'
+  else
+    # 06:00 PM (18:00) to 05:59 AM -> Dark Mode (Eye-friendly)
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+    gsettings set org.gnome.desktop.background picture-uri-dark 'file:///usr/share/backgrounds/cham-linux/Dark-BG.jpeg'
+  fi
+}
+
+# Loop mode for background autostart
+if [ "$1" = "--daemon" ]; then
+  while true; do
+    if [ ! -f "$CONFIG_FILE" ] || [ "$(cat "$CONFIG_FILE")" != "0" ]; then
+      apply_theme_by_time
+    fi
+    sleep 300
+  done
+else
+  apply_theme_by_time
+fi

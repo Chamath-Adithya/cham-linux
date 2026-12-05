@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>Cham Linux Default</name>
+    <filename>/usr/share/backgrounds/cham-linux/Lightbg.jpeg</filename>
+    <filename-dark>/usr/share/backgrounds/cham-linux/Darkbg.jpeg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+  <wallpaper deleted="false">
+    <name>Cham Linux Classic</name>
+    <filename>/usr/share/backgrounds/cham-linux/Light-BG.jpg</filename>
+    <filename-dark>/usr/share/backgrounds/cham-linux/Dark-BG.jpeg</filename-dark>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#000000</pcolor>
+    <scolor>#000000</scolor>
+  </wallpaper>
+</wallpapers>

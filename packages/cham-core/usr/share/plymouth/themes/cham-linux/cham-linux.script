@@ -1,0 +1,40 @@
+Window.SetBackgroundTopColor(0.1059, 0.1176, 0.1294);
+Window.SetBackgroundBottomColor(0.1059, 0.1176, 0.1294);
+
+mode = Plymouth.GetMode();
+sprite = Sprite();
+
+if (mode == "shutdown" || mode == "reboot") {
+    logo_img = Image("shutdown-logo.png");
+    sprite.SetImage(logo_img);
+    sprite.SetX(Window.GetWidth() / 2 - logo_img.GetWidth() / 2);
+    sprite.SetY(Window.GetHeight() / 2 - logo_img.GetHeight() / 2);
+} else {
+    total_frames = 240;
+    progress = 1;
+
+    for (i = 1; i <= total_frames; i++) {
+        if (i < 10)
+            num = "00" + i;
+        else if (i < 100)
+            num = "0" + i;
+        else
+            num = "" + i;
+
+        images[i] = Image("frame_" + num + ".png");
+    }
+
+    fun refresh_callback () {
+        if (progress <= total_frames) {
+            current_img = images[progress];
+            progress++;
+        } else {
+            current_img = images[total_frames];
+        }
+        sprite.SetImage(current_img);
+        sprite.SetX(Window.GetWidth() / 2 - current_img.GetWidth() / 2);
+        sprite.SetY(Window.GetHeight() / 2 - current_img.GetHeight() / 2);
+    }
+
+    Plymouth.SetRefreshFunction(refresh_callback);
+}

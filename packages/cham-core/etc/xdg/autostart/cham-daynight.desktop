@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Cham Linux Day/Night Wallpaper Switcher
+Exec=/usr/bin/cham-daynight --daemon
+Hidden=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

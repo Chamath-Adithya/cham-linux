@@ -1,7 +1,42 @@
 #!/bin/sh
 set -e
+
 if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database -q /usr/share/applications || true
 fi
+
+if command -v glib-compile-schemas >/dev/null 2>&1; then
+  glib-compile-schemas /usr/share/glib-2.0/schemas/ || true
+fi
+
+if [ -f /usr/share/cham-linux/login-logo.png ] && [ -d /usr/share/plymouth ]; then
+  cp -n /usr/share/plymouth/ubuntu-logo.png /usr/share/plymouth/ubuntu-logo.png.bak 2>/dev/null || true
+  cp /usr/share/cham-linux/login-logo.png /usr/share/plymouth/ubuntu-logo.png || true
+fi
+
+if [ -f /usr/lib/os-release ]; then
+  cp -n /usr/lib/os-release /usr/lib/os-release.bak 2>/dev/null || true
+  sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Cham Linux 0.1 (Noble)"/' /usr/lib/os-release || true
+  sed -i 's/^NAME=.*/NAME="Cham Linux"/' /usr/lib/os-release || true
+  sed -i 's/^LOGO=.*/LOGO=cham-linux/' /usr/lib/os-release || true
+fi
+
+if [ -f /usr/share/cham-linux/about-logo.png ] && [ -d /usr/share/pixmaps ]; then
+  for f in ubuntu-logo-text.png ubuntu-logo-text-dark.png; do
+    if [ -f "/usr/share/pixmaps/$f" ]; then
+      cp -n "/usr/share/pixmaps/$f" "/usr/share/pixmaps/${f}.bak" 2>/dev/null || true
+      cp /usr/share/cham-linux/about-logo.png "/usr/share/pixmaps/$f" || true
+    fi
+  done
+fi
+
+if [ -f /usr/share/plymouth/themes/cham-linux/cham-linux.plymouth ] && command -v update-alternatives >/dev/null 2>&1; then
+  update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/cham-linux/cham-linux.plymouth 100 || true
+  update-alternatives --set default.plymouth /usr/share/plymouth/themes/cham-linux/cham-linux.plymouth || true
+  if command -v update-initramfs >/dev/null 2>&1; then
+    update-initramfs -u || true
+  fi
+fi
+
 /usr/lib/cham-linux/source-hygiene || true
 exit 0

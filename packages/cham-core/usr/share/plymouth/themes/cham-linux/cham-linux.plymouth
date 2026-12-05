@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Cham Linux
+Description=Cham Linux Boot Animation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/cham-linux
+ScriptFile=/usr/share/plymouth/themes/cham-linux/cham-linux.script

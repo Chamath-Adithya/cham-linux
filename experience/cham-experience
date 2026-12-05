@@ -3,7 +3,7 @@
 # GNOME files and only changes settings for the caller's desktop account.
 set -euo pipefail
 
-wallpaper='file:///usr/share/backgrounds/cham-linux/cham-horizon.svg'
+wallpaper='file:///usr/share/backgrounds/cham-linux/cham-linux-default.jpeg'
 icon='/usr/share/icons/hicolor/scalable/apps/cham-linux.svg'
 
 has_key() {
@@ -26,9 +26,9 @@ reset_value() {
 
 apply() {
   set_value org.gnome.desktop.interface color-scheme "'prefer-dark'"
-  set_value org.gnome.desktop.interface gtk-theme "'Yaru-blue-dark'"
-  set_value org.gnome.desktop.interface icon-theme "'Yaru-blue'"
-  set_value org.gnome.desktop.interface accent-color "'blue'"
+  set_value org.gnome.desktop.interface gtk-theme "'Yaru-viridian-dark'"
+  set_value org.gnome.desktop.interface icon-theme "'Yaru-viridian'"
+  set_value org.gnome.desktop.interface accent-color "'viridian'"
   set_value org.gnome.desktop.interface show-battery-percentage true
   set_value org.gnome.desktop.interface clock-show-weekday true
   set_value org.gnome.desktop.interface clock-show-seconds false
@@ -37,6 +37,10 @@ apply() {
   set_value org.gnome.desktop.background picture-options "'zoom'"
   set_value org.gnome.mutter edge-tiling true
   set_value org.gnome.shell.extensions.dash-to-dock dash-max-icon-size 40
+  set_value org.gnome.shell.extensions.dash-to-dock background-color "'#1B1F23'"
+  set_value org.gnome.shell.extensions.dash-to-dock transparency-mode "'FIXED'"
+  set_value org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color "'#1FE05E'"
+  set_value org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-color "'#1FE05E'"
   set_value org.gnome.shell.extensions.dash-to-dock background-opacity 0.85
   set_value org.gnome.shell.extensions.dash-to-dock apply-glossy-effect false
   if has_key org.gnome.shell.extensions.arcmenu menu-button-text; then
@@ -70,6 +74,10 @@ reset() {
   reset_value org.gnome.desktop.background picture-options
   reset_value org.gnome.mutter edge-tiling
   reset_value org.gnome.shell.extensions.dash-to-dock dash-max-icon-size
+  reset_value org.gnome.shell.extensions.dash-to-dock background-color
+  reset_value org.gnome.shell.extensions.dash-to-dock transparency-mode
+  reset_value org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-color
+  reset_value org.gnome.shell.extensions.dash-to-dock custom-theme-running-dots-border-color
   reset_value org.gnome.shell.extensions.dash-to-dock background-opacity
   reset_value org.gnome.shell.extensions.dash-to-dock apply-glossy-effect
   reset_value org.gnome.shell.extensions.arcmenu menu-button-text
